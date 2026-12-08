@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  html, body { margin: 0; background: transparent; overflow: hidden; user-select: none; }
+  #bubble {
+    width: 56px; height: 56px; margin: 4px; border-radius: 50%;
+    background: linear-gradient(135deg, #d97757, #b5502f);
+    box-shadow: 0 4px 12px rgba(0,0,0,.35);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font: 700 15px system-ui, sans-serif; cursor: grab;
+  }
+  #bubble:active { cursor: grabbing; transform: scale(.95); }
+</style>
+</head>
+<body>
+<div id="bubble" title="Click: token counter · Drag: move">T#</div>
+<script>
+  const el = document.getElementById('bubble');
+  let down = false, moved = false, sx = 0, sy = 0;
+
+  el.addEventListener('pointerdown', (e) => {
+    down = true; moved = false; sx = e.screenX; sy = e.screenY;
+    el.setPointerCapture(e.pointerId);
+    window.api.dragStart({ screenX: e.screenX, screenY: e.screenY });
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (!down) return;
+    if (Math.abs(e.screenX - sx) + Math.abs(e.screenY - sy) > 4) moved = true;
+    if (moved) window.api.dragMove({ screenX: e.screenX, screenY: e.screenY });
+  });
+  el.addEventListener('pointerup', (e) => {
+    if (!down) return;
+    down = false;
+    el.releasePointerCapture(e.pointerId);
+    if (!moved) window.api.togglePanel();
+  });
+</script>
+</body>
+</html>

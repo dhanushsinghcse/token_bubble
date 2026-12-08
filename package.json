@@ -1,0 +1,15 @@
+{
+  "name": "token-bubble",
+  "version": "1.0.0",
+  "description": "Floating icon that counts approximate tokens of your clipboard text",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "gpt-tokenizer": "^2.5.0"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0"
+  }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; height: 100vh; display: flex; flex-direction: column;
+    font: 14px system-ui, sans-serif; background: #1f1e1d; color: #eee;
+    border: 1px solid #3a3835; border-radius: 10px; overflow: hidden;
+  }
+  header { display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 12px; background: #2a2927; font-weight: 600; }
+  header button { background: none; border: 0; color: #aaa; cursor: pointer; font-size: 16px; }
+  header button:hover { color: #fff; }
+  main { padding: 12px; display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+  textarea { flex: 1; min-height: 120px; resize: none; background: #141413; color: #eee;
+    border: 1px solid #3a3835; border-radius: 8px; padding: 10px; font: 13px/1.4 system-ui, sans-serif; }
+  .big { font-size: 28px; font-weight: 700; color: #d97757; }
+  .muted { color: #9a9892; font-size: 12px; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  button.btn { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid #3a3835;
+    background: #2f2d2b; color: #eee; cursor: pointer; }
+  button.btn:hover { background: #3a3835; }
+  button.primary { background: #d97757; border-color: #d97757; color: #fff; }
+  .bar { height: 8px; background: #141413; border-radius: 4px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: #5aa469; transition: width .2s; }
+  input[type=number] { width: 90px; background: #141413; color: #eee; border: 1px solid #3a3835;
+    border-radius: 6px; padding: 4px 6px; }
+</style>
+</head>
+<body>
+<header>
+  <span>Token Counter <span class="muted">(approx.)</span></span>
+  <span>
+    <button id="reload" title="Reload clipboard">⟳</button>
+    <button id="close" title="Close">✕</button>
+  </span>
+</header>
+<main>
+  <textarea id="text" placeholder="Copy your chat text (Ctrl+C), then click the icon. Or type/paste here."></textarea>
+  <div>
+    <span class="big" id="tokens">0</span> <span class="muted">tokens in this text</span><br>
+    <span class="muted" id="meta">0 characters · 0 words</span>
+  </div>
+  <div class="row">
+    <button class="btn primary" id="add">+ Add to session total</button>
+    <button class="btn" id="reset">Reset</button>
+  </div>
+  <div>
+    <b id="session">0</b> <span class="muted">tokens in session total</span>
+    <div class="bar"><div id="fill"></div></div>
+  </div>
+  <div class="row muted">
+    My budget:
+    <input type="number" id="budget" min="100" step="500" value="20000">
+    tokens <span id="pct" style="margin-left:auto"></span>
+  </div>
+  <div class="muted">Tip: a chat re-reads the whole conversation each turn, so use "Add to session total" for every message and reply.</div>
+</main>
+<script src="panel.js"></script>
+</body>
+</html>
